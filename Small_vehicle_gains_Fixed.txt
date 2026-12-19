@@ -1,0 +1,190 @@
+Gain file for the AAM Simulation
+
+
+Rate Controller Parameters:
+
+Rate PID Gains
+RATE_CONTROL_P_ROLL         0.24
+RATE_CONTROL_P_PITCH        0.18
+RATE_CONTROL_P_YAW          0.6
+
+RATE_CONTROL_I_ROLL         0.3
+RATE_CONTROL_I_PITCH        0.3
+RATE_CONTROL_I_YAW          0.0
+
+RATE_CONTROL_D_ROLL         0.0066
+RATE_CONTROL_D_PITCH        0.005
+RATE_CONTROL_D_YAW          0.0
+
+
+Rate Integral Limits
+MAX_RATE_INTEGRAL_ROLL      0.3
+MAX_RATE_INTEGRAL_PITCH     0.3
+MAX_RATE_INTEGRAL_YAW       0.3
+
+
+Rate Limits [deg/s]
+MAX_ROLL_RATE_CW            55.4737101
+MAX_ROLL_RATE_CCW           55.4737101
+MAX_PITCH_RATE_UP           55.4737101
+MAX_PITCH_RATE_DOWN         55.4737101
+MAX_YAW_RATE_CW             73.9649468
+MAX_YAW_RATE_CCW            73.9649468
+
+
+
+
+
+Angle Controller Parameters:
+
+Angle PID Gains
+ANGLE_CONTROL_P_ROLL        5.8
+ANGLE_CONTROL_P_PITCH       5.8
+ANGLE_CONTROL_P_YAW         3.2
+
+ANGLE_CONTROL_I_ROLL        0.0
+ANGLE_CONTROL_I_PITCH       0.0
+ANGLE_CONTROL_I_YAW         0.0
+
+ANGLE_CONTROL_D_ROLL        0.0
+ANGLE_CONTROL_D_PITCH       0.0
+ANGLE_CONTROL_D_YAW         0.0
+
+
+Angle Integral Limits
+MAX_ANGLE_INTEGRAL_ROLL     0.3
+MAX_ANGLE_INTEGRAL_PITCH    0.3
+MAX_ANGLE_INTEGRAL_YAW      0.3
+
+
+Angle Limits [deg]
+MAX_ROLL_TILT_CW            25.0
+MAX_ROLL_TILT_CCW           25.0
+MAX_PITCH_TILT_UP           25.0  
+MAX_PITCH_TILT_DOWN         25.0 
+
+
+
+
+
+
+Acceleration Controller Parameters (Yaw Aligned Frame):
+
+Acceleration PID Gains (LR = Left Right, FB = Forward Backward, Z = Up Down)
+ACCEL_CONTROL_P_FB          0.05
+ACCEL_CONTROL_P_LR          0.05
+ACCEL_CONTROL_P_Z           0.0
+
+ACCEL_CONTROL_I_FB          0.0
+ACCEL_CONTROL_I_LR          0.0
+ACCEL_CONTROL_I_Z           0.0
+
+ACCEL_CONTROL_D_FB          0.0
+ACCEL_CONTROL_D_LR          0.0
+ACCEL_CONTROL_D_Z           0.0
+
+
+Accel Integral Limits
+MAX_ACCEL_INTEGRAL_FB       0.3
+MAX_ACCEL_INTEGRAL_LR       0.3
+MAX_ACCEL_INTEGRAL_Z        0.3
+
+
+Acceleration Limits [m/s^2]
+MAX_RIGHT_ACCEL             12.0
+MAX_LEFT_ACCEL              12.0
+MAX_FORWARD_ACCEL           12.0
+MAX_BACKWARD_ACCEL          12.0
+MAX_UP_ACCEL                6.0
+MAX_DOWN_ACCEL              5.0
+
+
+
+
+
+Velocity Controller Parameters (Yaw Aligned Frame):
+
+Velocity PID Gains (LR = Left Right, FB = Forward Backward, Z = Up Down)
+VELOCITY_CONTROL_P_FB       1.8
+VELOCITY_CONTROL_P_LR       1.8
+VELOCITY_CONTROL_P_Z        3.0
+
+VELOCITY_CONTROL_I_FB       0.4
+VELOCITY_CONTROL_I_LR       0.4
+VELOCITY_CONTROL_I_Z        1.0
+
+VELOCITY_CONTROL_D_FB       0.2
+VELOCITY_CONTROL_D_LR       0.2
+VELOCITY_CONTROL_D_Z        0.0
+
+
+Velocity Integral Limits
+MAX_VELOCITY_INTEGRAL_FB    0.3
+MAX_VELOCITY_INTEGRAL_LR    0.3
+MAX_VELOCITY_INTEGRAL_Z     0.3
+
+
+Velocity Limits [m/s]
+MAX_RIGHT_VELOCITY          12.0 
+MAX_LEFT_VELOCITY           12.0
+MAX_FORWARD_VELOCITY        12.0 
+MAX_BACKWARD_VELOCITY       12.0 
+MAX_UP_VELOCITY             8.0 
+MAX_DOWN_VELOCITY           5.0
+
+
+
+
+
+Position Controller Parameters (Yaw Aligned Frame):
+
+Position PID Gains (LR = Left Right, FB = Forward Backward, Z = Up Down)
+POSITION_CONTROL_P_FB       0.64
+POSITION_CONTROL_P_LR       0.64
+POSITION_CONTROL_P_Z        1.0
+
+POSITION_CONTROL_I_FB       0.0
+POSITION_CONTROL_I_LR       0.0
+POSITION_CONTROL_I_Z        0.0
+
+POSITION_CONTROL_D_FB       0.0
+POSITION_CONTROL_D_LR       0.0
+POSITION_CONTROL_D_Z        0.0
+
+
+Position Integral Limits
+MAX_POS_INTEGRAL_FB         0.3
+MAX_POS_INTEGRAL_LR         0.3
+MAX_POS_INTEGRAL_Z          0.3
+
+
+Position Limits (Its kinda a fake position controller)
+MAX_MANUAL_HORIZONTAL_VELOCITY 5.0 ([m/s])
+MAX_REF_ACCEL               2.0 ([m/s^2])
+MAX_REF_JERK                2.0
+
+
+
+Curvature Controller Parameters :
+
+Curvature PID Gains
+CURVATURE_CONTROL_P         0.01
+
+CURVATURE_CONTROL_I         0.0
+
+CURVATURE_CONTROL_D         0.01
+
+
+Curvature Integral Limits
+MAX_CURVATURE_INTEGRAL_FB   0.3
+
+
+Curvature Limits [1/m]
+MAX_CURVATURE               0.5
+
+
+Coordinated Turn Parameters
+TURN_COORD_SPEED            5.0 ([m/s])
+MAX_TURN_BANK               20.0 ([deg])
+TURN_COORD_YAW_P            1.0 ([1/s])
+TURN_COORD_BETA_P           3.0 ([1/s])

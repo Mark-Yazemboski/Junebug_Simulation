@@ -1,0 +1,56 @@
+Vehicle Mass Buildup,The purpose of this doc is so we can have the code import it and have it calculate the mass and inertia itsself. We need to define a Datum though,,,,,,,,,,,,,,,,,,
+"Datum: ____________________ (define the physical point here). Axes: x forward, y right, z down. All positions in m from the datum.",,,,,,,,,,,,,,,,,,,
+MEASURED,Value has been measured on the vehicle,,,,,,,,,,,,,,,,,,
+PLACEHOLDER,"Placeholder, replace with a measurement. Blank = not filled in yet",,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+Part,,,,Position from datum [m],,,Dimensions [m],,,Orientation [deg],,,"Inertia [kg·m²], shape = given only",,,,,,Notes
+"Shape options: point, cuboid, cylinder, given",,,,"x, y, z of the part's c.g.",,,"Cylinder: dim1 = radius, dim2 = height",,,Rotates local axes into body axes,,,"About the part's own c.g., in body axes",,,,,,What to measure for each part
+The shape will let the code automatically determine the inertia.,,,,Motors: can center · Props: hub center,,,"Cuboid: dim1-3 = length along local x, y, z",,,Motors: signed tilt of motor axis,,, ,,,,,, 
+Whole vehicle row: scale mass + measured c.g.,,,, ,,,Point / given: no dims,,,(sets thrust direction),,, ,,,,,, 
+item,category,shape,mass_kg,x_m,y_m,z_m,dim1_m,dim2_m,dim3_m,roll_deg,pitch_deg,yaw_deg,Ixx_kgm2,Iyy_kgm2,Izz_kgm2,Ixy_kgm2,Ixz_kgm2,Iyz_kgm2,notes
+whole vehicle,measured, ,12.74, , , , , , , , , , , , , , , ,mass = scale reading in flight config. x/y/z = measured c.g. (blank until measured)
+motor 1,motor,cylinder,0.64,0.6,0.64,-0.1778,0.0404,0.0495, ,0,-10,0, , , , , , ,"forward right top. pos = center of motor can. dim1 = can radius, dim2 = can height. roll/pitch = signed tilt of motor axis (sets thrust direction)"
+motor 2,motor,cylinder,0.64,0.6,-0.64,-0.1778,0.0404,0.0495, ,0,-10,0, , , , , , ,"forward left top. pos = center of motor can. dim1 = can radius, dim2 = can height. roll/pitch = signed tilt of motor axis (sets thrust direction)"
+motor 3,motor,cylinder,0.64,-0.6,-0.64,-0.1778,0.0404,0.0495, ,0,10,0, , , , , , ,"aft left top. pos = center of motor can. dim1 = can radius, dim2 = can height. roll/pitch = signed tilt of motor axis (sets thrust direction)"
+motor 4,motor,cylinder,0.64,-0.6,0.64,-0.1778,0.0404,0.0495, ,0,10,0, , , , , , ,"aft right top. pos = center of motor can. dim1 = can radius, dim2 = can height. roll/pitch = signed tilt of motor axis (sets thrust direction)"
+motor 5,motor,cylinder,0.64,0.6,-0.64,0.1778,0.0404,0.0495, ,0,10,0, , , , , , ,"forward left bottom. pos = center of motor can. dim1 = can radius, dim2 = can height. roll/pitch = signed tilt of motor axis (sets thrust direction)"
+motor 6,motor,cylinder,0.64,0.6,0.64,0.1778,0.0404,0.0495, ,0,10,0, , , , , , ,"forward right bottom. pos = center of motor can. dim1 = can radius, dim2 = can height. roll/pitch = signed tilt of motor axis (sets thrust direction)"
+motor 7,motor,cylinder,0.64,-0.6,0.64,0.1778,0.0404,0.0495, ,0,-10,0, , , , , , ,"aft right bottom. pos = center of motor can. dim1 = can radius, dim2 = can height. roll/pitch = signed tilt of motor axis (sets thrust direction)"
+motor 8,motor,cylinder,0.64,-0.6,-0.64,0.1778,0.0404,0.0495, ,0,-10,0, , , , , , ,"aft left bottom. pos = center of motor can. dim1 = can radius, dim2 = can height. roll/pitch = signed tilt of motor axis (sets thrust direction)"
+prop adapter 1,prop adapter,point,0.033,0.606,0.6459,-0.2115, , , , , , , , , , , , ,forward right top. pos = adapter midpoint
+prop adapter 2,prop adapter,point,0.033,0.606,-0.6459,-0.2115, , , , , , , , , , , , ,forward left top. pos = adapter midpoint
+prop adapter 3,prop adapter,point,0.033,-0.606,-0.6459,-0.2115, , , , , , , , , , , , ,aft left top. pos = adapter midpoint
+prop adapter 4,prop adapter,point,0.033,-0.606,0.6459,-0.2115, , , , , , , , , , , , ,aft right top. pos = adapter midpoint
+prop adapter 5,prop adapter,point,0.033,0.606,-0.6459,0.2115, , , , , , , , , , , , ,forward left bottom. pos = adapter midpoint
+prop adapter 6,prop adapter,point,0.033,0.606,0.6459,0.2115, , , , , , , , , , , , ,forward right bottom. pos = adapter midpoint
+prop adapter 7,prop adapter,point,0.033,-0.606,0.6459,0.2115, , , , , , , , , , , , ,aft right bottom. pos = adapter midpoint
+prop adapter 8,prop adapter,point,0.033,-0.606,-0.6459,0.2115, , , , , , , , , , , , ,aft left bottom. pos = adapter midpoint
+prop 1,prop,point,0.0529,0.6078,0.6477,-0.2212, , , , , , , , , , , , ,forward right top. pos = prop hub center (thrust is applied here)
+prop 2,prop,point,0.0529,0.6078,-0.6477,-0.2212, , , , , , , , , , , , ,forward left top. pos = prop hub center (thrust is applied here)
+prop 3,prop,point,0.0529,-0.6078,-0.6477,-0.2212, , , , , , , , , , , , ,aft left top. pos = prop hub center (thrust is applied here)
+prop 4,prop,point,0.0529,-0.6078,0.6477,-0.2212, , , , , , , , , , , , ,aft right top. pos = prop hub center (thrust is applied here)
+prop 5,prop,point,0.0529,0.6078,-0.6477,0.2212, , , , , , , , , , , , ,forward left bottom. pos = prop hub center (thrust is applied here)
+prop 6,prop,point,0.0529,0.6078,0.6477,0.2212, , , , , , , , , , , , ,forward right bottom. pos = prop hub center (thrust is applied here)
+prop 7,prop,point,0.0529,-0.6078,0.6477,0.2212, , , , , , , , , , , , ,aft right bottom. pos = prop hub center (thrust is applied here)
+prop 8,prop,point,0.0529,-0.6078,-0.6477,0.2212, , , , , , , , , , , , ,aft left bottom. pos = prop hub center (thrust is applied here)
+ESC 1,esc,point,0.08,0.3,0.32,0, , , , , , , , , , , , ,pos = ESC center
+ESC 2,esc,point,0.08,0.3,-0.32,0, , , , , , , , , , , , ,pos = ESC center
+ESC 3,esc,point,0.08,-0.3,-0.32,0, , , , , , , , , , , , ,pos = ESC center
+ESC 4,esc,point,0.08,-0.3,0.32,0, , , , , , , , , , , , ,pos = ESC center
+ESC 5,esc,point,0.08,0.3,-0.32,0, , , , , , , , , , , , ,pos = ESC center
+ESC 6,esc,point,0.08,0.3,0.32,0, , , , , , , , , , , , ,pos = ESC center
+ESC 7,esc,point,0.08,-0.3,0.32,0, , , , , , , , , , , , ,pos = ESC center
+ESC 8,esc,point,0.08,-0.3,-0.32,0, , , , , , , , , , , , ,pos = ESC center
+battery 1,battery,given,2.44,0,0.0667,0.0508, , , , , , ,0.00246,0.00853837,0.00922727,0,0,0,"pos = pack center. Inertia about pack c.g., body axes (from team sheet)"
+battery 2,battery,given,2.44,0,-0.0667,0.0508, , , , , , ,0.00246,0.00853837,0.00922727,0,0,0,"pos = pack center. Inertia about pack c.g., body axes (from team sheet)"
+fuselage,structure,cuboid, ,0,0,0,1.1684,0.15,0.15, , , , , , , , , ,"pos = part c.g. (balance it if you can, else geometric center). dims = bounding box along x, y, z. Use shape=given + CAD inertia if available"
+main spar/wing,structure,cuboid, ,0,0,0,0.05,1.8,0.02, , , , , , , , , ,"pos = part c.g. (balance it if you can, else geometric center). dims = bounding box along x, y, z. Use shape=given + CAD inertia if available"
+motor arm 1,structure,cuboid, ,0,0.64,0,1.2,0.03,0.03, , , , , , , , , ,"pos = part c.g. (balance it if you can, else geometric center). dims = bounding box along x, y, z. Use shape=given + CAD inertia if available"
+motor arm 2,structure,cuboid, ,0,-0.64,0,1.2,0.03,0.03, , , , , , , , , ,"pos = part c.g. (balance it if you can, else geometric center). dims = bounding box along x, y, z. Use shape=given + CAD inertia if available"
+main landing gear,landing gear,given, ,0.4,0,0.2083, , , , , , , , , , , , ,"Custom inertia: Ixx..Iyz about the gear's own c.g., body axes. pos = gear c.g. mass = whole gear"
+tail ball,landing gear,point,0.026,-0.6,0,0.2, , , , , , , , , , , , ,pickleball. pos = ball center
+Measured Vehicle Properties,,,When populated it will overwrite all above calculations and just use these values,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+mass,Ixx,Ixy,Ixz,Iyy,Iyz,Izz,,,,,,,,,,,,,
+kg,kg.m^2,kg.m^2,kg.m^2,kg.m^2,kg.m^2,kg.m^2,,,,,,,,,,,,,
+14.7372,2.743875133,1.0842E-19,0.146912,3.053176627,0,5.574441653,,,,,,,,,,,,,
